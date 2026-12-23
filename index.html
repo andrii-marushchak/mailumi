@@ -110,13 +110,12 @@ section { padding-top: clamp(4.5rem, 10vw, 8rem); }
 .letter > div span { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1rem; border-radius: 10px; font-weight: 600; font-size: .98rem; }
 .letter > div span:first-child { background: var(--blue); color: #fff; } .letter > div span:nth-child(2) { background: var(--tile); }
 
-.all { columns: 3; column-gap: clamp(1.5rem, 4vw, 3.5rem); margin-top: 2.75rem; }
-.all > div { --c: var(--brand); break-inside: avoid; padding-bottom: 2.5rem; }
-.all .two { display: block; --c: var(--two); } .all .three { --c: var(--three); } .all .ink { --c: var(--ink); }
-.all h3 { display: flex; align-items: center; gap: .7rem; padding-bottom: .8rem; border-bottom: 2px solid var(--c); } .all h3 svg { color: var(--c); }
-.all li { padding-block: .5rem; border-bottom: 1px solid var(--line); }
-.without { display: flex; flex-wrap: wrap; gap: .6rem; }
-.without li { padding: .5rem 1.1rem; border-radius: 99px; background: var(--tile); color: var(--soft); font-size: 1.15rem; font-weight: 550; text-decoration: line-through; text-decoration-color: var(--two); text-decoration-thickness: 2px; }
+.rest { grid-column: span 4; }
+.rest ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: .8rem; flex: 1; }
+.rest li { display: flex; align-items: center; gap: .75rem; padding: .85rem 1rem; border-radius: 14px; background: var(--card); font-weight: 550; line-height: 1.3; } .rest svg { color: var(--brand); }
+.themes { position: relative; height: 11.5rem; border-radius: 16px; overflow: hidden; }
+.themes i { position: absolute; inset: 0; background: url(app-light.png) -322px -88px / 1640px auto; }
+.themes i + i { background-image: url(app-dark.png); clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%); }
 
 .private { margin-top: clamp(4.5rem, 10vw, 8rem); padding-block: clamp(4rem, 8vw, 6.5rem); background: light-dark(#dbe8ff, #15213a); --soft: light-dark(#3d4a68, #aebbd6); }
 .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem clamp(2rem, 7vw, 6rem); align-items: start; }
@@ -139,13 +138,13 @@ section { padding-top: clamp(4.5rem, 10vw, 8rem); }
   .toast::after { animation: left 10s linear infinite; }
   @keyframes left { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 }
-@media (max-width: 980px) { .all { columns: 2; } .tile, .tile.big { grid-column: span 3; } .tile.wide { grid-column: span 6; } }
+@media (max-width: 980px) {  .tile, .tile.big { grid-column: span 3; } .tile.wide, .tile.rest { grid-column: span 6; } }
 @media (max-width: 760px) {
-  .all { columns: 1; }
   .first, .two, .steps { grid-template-columns: minmax(0, 1fr); }
   .first p { font-size: 1.1rem; }
   .envelope { height: 21rem; margin-inline: -.5rem; } .mail { left: 6%; right: 6%; }
   .tile, .tile.big { grid-column: span 6; padding: 1.4rem; }
+  .rest ul { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .letter ul { margin-left: 0; }
   .steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1.1rem; } .steps .badge { grid-row: span 2; } .steps h3 { margin-top: 0; }
   /* On a phone the whole window would be too small to read: show the list */
@@ -155,12 +154,12 @@ section { padding-top: clamp(4.5rem, 10vw, 8rem); }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Icons: lucide.dev, ISC license --><symbol id="Download" viewBox="0 0 24 24"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></symbol><symbol id="Send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"></path><path d="M20.7 3.3 9.34 14.66"></path></symbol><symbol id="Clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></symbol><symbol id="MailX" viewBox="0 0 24 24"><path d="M22 12.532V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8.792"></path><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><path d="m16.5 16.5 5 5"></path><path d="m21.5 16.5-5 5"></path></symbol><symbol id="AlarmClock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M5 3 2 6"></path><path d="m22 6-3-3"></path><path d="M6.38 18.7 4 21"></path><path d="M17.64 18.67 20 21"></path></symbol><symbol id="Undo2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"></path></symbol><symbol id="BellOff" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742"></path><path d="m2 2 20 20"></path><path d="M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05"></path></symbol><symbol id="Keyboard" viewBox="0 0 24 24"><path d="M10 8h.01"></path><path d="M12 12h.01"></path><path d="M14 8h.01"></path><path d="M16 12h.01"></path><path d="M18 8h.01"></path><path d="M6 8h.01"></path><path d="M7 16h10"></path><path d="M8 12h.01"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></symbol><symbol id="MessagesSquare" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"></path></symbol><symbol id="Inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"></path></symbol><symbol id="PenLine" viewBox="0 0 24 24"><path d="M13 21h8"></path><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path></symbol><symbol id="ListChecks" viewBox="0 0 24 24"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></symbol><symbol id="Moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></symbol><symbol id="MonitorDown" viewBox="0 0 24 24"><path d="M12 13V7"></path><path d="m15 10-3 3-3-3"></path><rect width="20" height="14" x="2" y="3" rx="2"></rect><path d="M12 17v4"></path><path d="M8 21h8"></path></symbol><symbol id="KeyRound" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></symbol><symbol id="Lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></symbol><symbol id="Globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></symbol><symbol id="Plus" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Icons: lucide.dev, ISC license --><symbol id="Download" viewBox="0 0 24 24"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></symbol><symbol id="Send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"></path><path d="M20.7 3.3 9.34 14.66"></path></symbol><symbol id="Clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></symbol><symbol id="MailX" viewBox="0 0 24 24"><path d="M22 12.532V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8.792"></path><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><path d="m16.5 16.5 5 5"></path><path d="m21.5 16.5-5 5"></path></symbol><symbol id="AlarmClock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M5 3 2 6"></path><path d="m22 6-3-3"></path><path d="M6.38 18.7 4 21"></path><path d="M17.64 18.67 20 21"></path></symbol><symbol id="Undo2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"></path></symbol><symbol id="BellOff" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742"></path><path d="m2 2 20 20"></path><path d="M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05"></path></symbol><symbol id="Keyboard" viewBox="0 0 24 24"><path d="M10 8h.01"></path><path d="M12 12h.01"></path><path d="M14 8h.01"></path><path d="M16 12h.01"></path><path d="M18 8h.01"></path><path d="M6 8h.01"></path><path d="M7 16h10"></path><path d="M8 12h.01"></path><rect width="20" height="16" x="2" y="4" rx="2"></rect></symbol><symbol id="MessagesSquare" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"></path></symbol><symbol id="Moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></symbol><symbol id="Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></symbol><symbol id="Paperclip" viewBox="0 0 24 24"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"></path></symbol><symbol id="Type" viewBox="0 0 24 24"><path d="M12 4v16"></path><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2"></path><path d="M9 20h6"></path></symbol><symbol id="Signature" viewBox="0 0 24 24"><path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284"></path><path d="M3 21h18"></path></symbol><symbol id="LayoutTemplate" viewBox="0 0 24 24"><rect width="18" height="7" x="3" y="3" rx="1"></rect><rect width="9" height="7" x="3" y="14" rx="1"></rect><rect width="5" height="7" x="16" y="14" rx="1"></rect></symbol><symbol id="Users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></symbol><symbol id="Smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"></rect><path d="M12 18h.01"></path></symbol><symbol id="CopyCheck" viewBox="0 0 24 24"><path d="m12 15 2 2 4-4"></path><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></symbol><symbol id="Trash2" viewBox="0 0 24 24"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></symbol><symbol id="Bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></symbol><symbol id="PanelBottom" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 15h18"></path></symbol><symbol id="RefreshCw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></symbol><symbol id="KeyRound" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></symbol><symbol id="Lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></symbol><symbol id="Globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></symbol><symbol id="Plus" viewBox="0 0 24 24"><path d="M5 12h14"></path><path d="M12 5v14"></path></symbol></svg>
 
 <div class="hero">
   <header class="wrap top">
     <a class="name" href="#"><svg viewBox="20 28 208 184" aria-hidden="true"><rect x="44" y="28" width="184" height="128" rx="18" fill="#9cc0ff"/><rect x="20" y="64" width="200" height="148" rx="20" fill="#fff"/><path d="M42 92l78 62 78-62" fill="none" stroke="#1f5fd0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>Mailumi</a>
-    <a href="#all">Features</a>
+    <a href="#features">Features</a>
     <a href="#privacy">Privacy</a>
     <a href="https://github.com/andrii-marushchak/mailumi">GitHub</a>
   </header>
@@ -192,17 +191,6 @@ section { padding-top: clamp(4.5rem, 10vw, 8rem); }
       </picture>
     </div>
   </div>
-
-  <section class="wrap two">
-    <div>
-      <h2>Simple on purpose</h2>
-      <p class="lead">Your mailboxes, the list and the message fit in one window. Everything in it is there for mail, so there is little to learn and little to set up.</p>
-    </div>
-    <div>
-      <ul class="without" aria-label="Not in Mailumi"><li>Calendar</li><li>Chat</li><li>AI assistant</li><li>News feed</li><li>Ads</li><li>Usage tracking</li><li>Registration</li></ul>
-      <p class="lead">It stays light, too: the list loads page by page, and a message is downloaded only when you open it.</p>
-    </div>
-  </section>
 
   <section class="wrap" id="features">
     <h2>Less mail to look at,<br>less work with the rest</h2>
@@ -251,19 +239,27 @@ section { padding-top: clamp(4.5rem, 10vw, 8rem); }
           <li><i class="face" style="--c:#c2542d">P</i><div>Priya, me<small>Can we move the review to 15:00?</small></div><small>2</small></li>
         </ul>
       </article>
-    </div>
-  </section>
-
-  <section class="wrap" id="all">
-    <h2>Everything it can do</h2>
-    <p class="lead">The full list, with no paid version behind it.</p>
-    <div class="all">
-      <div><h3><svg class="i" aria-hidden="true"><use href="#Inbox"/></svg>Reading</h3><ul><li>One list for all mailboxes</li><li>A color for each mailbox</li><li>Conversations</li><li>Pictures always shown</li><li>Sender logos</li><li>All or only unread</li><li>Search</li><li>Filters by person, date and attachments</li><li>The list opens offline</li></ul></div>
-      <div class="two"><h3><svg class="i" aria-hidden="true"><use href="#PenLine"/></svg>Writing</h3><ul><li>Reply, reply all, forward</li><li>Formatting and pictures</li><li>HTML editor</li><li>Attachments</li><li>Signature for each mailbox</li><li>Templates</li><li>Address suggestions</li><li>Drafts, also on your phone</li><li>Undo send</li><li>Send later</li></ul></div>
-      <div class="three"><h3><svg class="i" aria-hidden="true"><use href="#ListChecks"/></svg>Clearing the inbox</h3><ul><li>Archive, delete, star</li><li>Undo</li><li>Many messages at once</li><li>Delete all read emails</li><li>Snooze</li><li>Mark as spam</li><li>Restore from Trash</li><li>One-click unsubscribe</li><li>A page with all subscriptions</li><li>Right-click menu</li><li>Keyboard shortcuts you can change</li></ul></div>
-      <div class="ink"><h3><svg class="i" aria-hidden="true"><use href="#Moon"/></svg>Look</h3><ul><li>Dark theme</li><li>Light theme</li><li>The same theme as Windows</li><li>Resizable columns</li><li>Date and time formats</li><li>Your own picture and color for each mailbox</li></ul></div>
-      <div class="two"><h3><svg class="i" aria-hidden="true"><use href="#BellOff"/></svg>Notifications</h3><ul><li>New mail notifications</li><li>On or off for each mailbox</li><li>Quiet hours at night</li><li>Quiet weekends</li></ul></div>
-      <div><h3><svg class="i" aria-hidden="true"><use href="#MonitorDown"/></svg>Windows</h3><ul><li>Works from the tray</li><li>Starts with Windows, if you like</li><li>Updates itself</li><li>Passwords encrypted by Windows</li></ul></div>
+      <article class="tile">
+        <header><span class="badge" style="--b:var(--ink);--f:var(--page)"><svg class="i" aria-hidden="true"><use href="#Moon"/></svg></span><h3>Dark theme</h3><p>Follows Windows, or stays the way you like it.</p></header>
+        <div class="themes show" role="img" aria-label="The same list in the light and the dark theme."><i></i><i></i></div>
+      </article>
+      <article class="tile rest">
+        <h3>And the basics, done well</h3>
+        <ul>
+          <li><svg class="i" aria-hidden="true"><use href="#Search"/></svg>Search and filters</li>
+          <li><svg class="i" aria-hidden="true"><use href="#Paperclip"/></svg>Attachments</li>
+          <li><svg class="i" aria-hidden="true"><use href="#Type"/></svg>HTML editor</li>
+          <li><svg class="i" aria-hidden="true"><use href="#Signature"/></svg>Signatures</li>
+          <li><svg class="i" aria-hidden="true"><use href="#LayoutTemplate"/></svg>Templates</li>
+          <li><svg class="i" aria-hidden="true"><use href="#Users"/></svg>Address suggestions</li>
+          <li><svg class="i" aria-hidden="true"><use href="#Smartphone"/></svg>Drafts on your phone</li>
+          <li><svg class="i" aria-hidden="true"><use href="#CopyCheck"/></svg>Bulk actions</li>
+          <li><svg class="i" aria-hidden="true"><use href="#Trash2"/></svg>Delete read emails</li>
+          <li><svg class="i" aria-hidden="true"><use href="#Bell"/></svg>Notifications</li>
+          <li><svg class="i" aria-hidden="true"><use href="#PanelBottom"/></svg>Works from the tray</li>
+          <li><svg class="i" aria-hidden="true"><use href="#RefreshCw"/></svg>Updates itself</li>
+        </ul>
+      </article>
     </div>
   </section>
 
