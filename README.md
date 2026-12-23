@@ -51,10 +51,6 @@
 
 The app updates itself.
 
-> [!NOTE]
-> The installer is not signed yet, so Windows may warn about an unknown publisher: choose "More info", then "Run anyway".
-> Outlook.com and Hotmail are not supported yet.
-
 <details>
 <summary><b>What goes online</b></summary>
 <br>
