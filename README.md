@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://andrii-marushchak.github.io/mailumi/"><img src="assets/banner.png" width="100%" alt="Mailumi. Every mailbox. One list. A mail client for Windows 11: home, work and shop mail arrive together, and a color tells you which is which."></a>
+  <a href="https://andrii-marushchak.github.io/mailumi/"><img src="assets/banner.png" width="100%" alt="Mailumi. Just mail. Nothing extra. A simple, lightweight mail client for Windows 11: all your mailboxes in one list, each with its own color."></a>
 </p>
 
 <p align="center">
@@ -17,6 +17,13 @@
   <source srcset="assets/app-dark.png" media="(prefers-color-scheme: dark)">
   <img src="assets/app-light.png" alt="The Mailumi window: messages from three mailboxes in one list, with an open message on the right.">
 </picture>
+
+## Simple on purpose
+
+Your mailboxes, the list and the message fit in one window, and everything in it is there for mail.
+**No** calendar, chat, AI assistant, news feed, ads, usage tracking or registration.
+
+It stays light, too: the list loads page by page, and a message is downloaded only when you open it.
 
 ## Features
 
@@ -42,6 +49,17 @@
     <td valign="top"><img src="assets/lock.svg" width="40" alt=""><br><b>Private</b><br>No server in between and no registration. Passwords are encrypted by Windows.</td>
   </tr>
 </table>
+
+### The full list
+
+| | |
+|---|---|
+| **Reading** | One list for all mailboxes · A color for each mailbox · Conversations · Pictures always shown · Sender logos · All or only unread · Search · Filters by person, date and attachments · The list opens offline |
+| **Writing** | Reply, reply all, forward · Formatting and pictures · HTML editor · Attachments · Signature for each mailbox · Templates · Address suggestions · Drafts, also on your phone · Undo send · Send later |
+| **Clearing the inbox** | Archive, delete, star · Undo · Many messages at once · Delete all read emails · Snooze · Mark as spam · Restore from Trash · One-click unsubscribe · A page with all subscriptions · Right-click menu · Keyboard shortcuts you can change |
+| **Look** | Dark theme · Light theme · The same theme as Windows · Resizable columns · Date and time formats · Your own picture and color for each mailbox |
+| **Notifications** | New mail notifications · On or off for each mailbox · Quiet hours at night · Quiet weekends |
+| **Windows** | Works from the tray · Starts with Windows, if you like · Updates itself · Passwords encrypted by Windows |
 
 ## Getting started
 
