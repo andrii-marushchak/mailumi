@@ -1,7 +1,7 @@
 <p align="center"><img src="icon.png" width="96" alt=""></p>
 <h1 align="center">Mailumi</h1>
 <p align="center">Every mailbox. One list.<br>A mail client for Windows 11.</p>
-<p align="center"><a href="https://github.com/andrii-marushchak/mailumi/releases/latest"><b>Download for Windows</b></a></p>
+<p align="center"><a href="https://github.com/andrii-marushchak/mailumi/releases/latest"><b>Download for Windows</b></a> · <a href="https://andrii-marushchak.github.io/mailumi/">Website</a></p>
 
 <picture>
   <source srcset="app-dark.png" media="(prefers-color-scheme: dark)">
