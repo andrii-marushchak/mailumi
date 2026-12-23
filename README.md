@@ -41,7 +41,7 @@
   </tr>
   <tr>
     <td valign="top"><img src="assets/drafts.svg" width="40" alt=""><br><b>Drafts everywhere</b><br>They stay in your mailbox, so you can finish them in Gmail or on your phone.</td>
-    <td valign="top"><img src="assets/lock.svg" width="40" alt=""><br><b>Private</b><br>No server in between and no registration. Passwords are encrypted by Windows.</td>
+    <td valign="top"><img src="assets/lock.svg" width="40" alt=""><br><b>Private</b><br>A direct connection to your mail provider, and passwords encrypted by Windows.</td>
   </tr>
 </table>
 
@@ -55,18 +55,14 @@
 
 The app updates itself.
 
-<details>
-<summary><b>What goes online</b></summary>
-<br>
+## Privacy
 
-- Mailumi talks to your mail provider directly.
-- Sender logos come from Google's icon service, which receives only the sender's domain.
-- Pictures in messages load from where the sender keeps them.
-- Updates come from this repository.
-
-Passwords, saved lists and drafts are encrypted by Windows, so only your Windows user can read them.
-
-</details>
+- **Direct connection.** Mail travels straight between your computer and your mail provider.
+- **Encrypted on your computer.** Windows protects your passwords, drafts and saved lists, so only your Windows user can open them.
+- **Ready right away.** You never need a Mailumi account.
+- **Sender logos by domain only.** They come from Google's icon service, which receives just the domain, such as `example.com`, never an address or a message.
+- **Pictures as the sender made them.** They load from where the sender keeps them.
+- **Updates from this repository.** The app checks for them by itself.
 
 ---
 
