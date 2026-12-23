@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mailumi – all your mailboxes in one list</title>
+<meta name="description" content="A mail client for Windows 11. Gmail, work and any other IMAP mailbox arrive in one list, each marked with its own color.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Mailumi – all your mailboxes in one list">
+<meta property="og:description" content="A mail client for Windows 11.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andrii-marushchak.github.io/mailumi/">
+<meta property="og:image" content="https://andrii-marushchak.github.io/mailumi/app-light.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+:root {
+  --paper: #f3f5fa; --sheet: #fff; --ink: #141a29; --soft: #525c72; --line: #d5dbe8; --brand: #1f5fd0; --on-brand: #fff;
+  --one: #2f6fde; --two: #c2542d; --three: #2b8a5b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0e1118; --sheet: #171b25; --ink: #eef1f8; --soft: #a3adc2; --line: #2b3242; --brand: #7fb0ff; --on-brand: #0c1424; --one: #6b9dff; --two: #ec8358; --three: #55bd89; }
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; font-weight: 650; letter-spacing: -.025em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 7.2vw, 5rem); }
+h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
+h3 { font-size: 1.0625rem; font-weight: 650; }
+p { text-wrap: pretty; }
+a { color: var(--brand); text-underline-offset: .2em; }
+img { display: block; max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
+
+.top { display: flex; align-items: center; justify-content: space-between; padding-block: 1.25rem; }
+.name { display: flex; align-items: center; gap: .6rem; font-size: 1.2rem; font-weight: 650; color: inherit; text-decoration: none; letter-spacing: -.01em; }
+.name img { width: 2rem; }
+
+.hero { padding-top: clamp(2.5rem, 7vw, 5.5rem); }
+.hero p { max-width: 36rem; margin-top: 1.4rem; font-size: 1.2rem; color: var(--soft); }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 2rem; }
+.button { display: inline-block; padding: .8rem 1.5rem; border-radius: 10px; background: var(--brand); color: var(--on-brand); font-weight: 600; text-decoration: none; }
+.button:hover { filter: brightness(1.1); }
+.get small { font-size: .95rem; color: var(--soft); }
+
+/* Three mailboxes flow into one window */
+.flow { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; list-style: none; padding: 0; }
+.boxes li { justify-self: center; display: flex; align-items: center; gap: .55rem; padding: .45rem .95rem; border: 1px solid var(--line); border-radius: 99px; background: var(--sheet); font-size: .95rem; white-space: nowrap; }
+.boxes i { width: .7rem; aspect-ratio: 1; border-radius: 50%; background: var(--c); }
+.lines { display: block; width: 100%; height: clamp(3.5rem, 9vw, 7rem); overflow: visible; }
+.lines path { fill: none; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.window { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--sheet); box-shadow: 0 30px 60px -30px rgb(15 30 70 / .4); }
+@media (prefers-reduced-motion: no-preference) {
+  .lines { animation: draw 1s .2s cubic-bezier(.6, 0, .2, 1) backwards; }
+  @keyframes draw { from { clip-path: inset(-5px -5px 100%); } to { clip-path: inset(-5px -5px 0); } }
+}
+
+section { padding-top: clamp(5rem, 11vw, 8.5rem); }
+.two { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.two p, .lead { margin-top: 1.1rem; color: var(--soft); max-width: 36rem; }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2rem 2.5rem; margin-top: 2.75rem; }
+dl > div { border-top: 1px solid var(--line); padding-top: 1rem; }
+dt { font-weight: 650; }
+dd { margin-top: .3rem; color: var(--soft); }
+.facts { margin-top: 1.75rem; padding: 0; list-style: none; }
+.facts li { padding-block: 1rem; border-top: 1px solid var(--line); }
+.facts strong { font-weight: 650; }
+.facts span { display: block; color: var(--soft); }
+ol { margin-top: 1.75rem; padding-left: 1.3rem; max-width: 42rem; }
+ol li { padding: .35rem 0 .35rem .4rem; }
+ol li::marker { color: var(--brand); font-weight: 650; }
+.note { margin-top: 1.5rem; max-width: 42rem; padding: 1rem 1.25rem; border-radius: 10px; background: var(--sheet); border: 1px solid var(--line); color: var(--soft); font-size: 1rem; }
+footer { margin-top: clamp(5rem, 11vw, 8rem); border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.75rem; color: var(--soft); font-size: .95rem; }
+
+@media (max-width: 760px) {
+  .two { grid-template-columns: 1fr; }
+  .boxes li { padding: .35rem .7rem; font-size: .85rem; }
+  .boxes b { display: none; }
+  .hero p { font-size: 1.1rem; }
+  /* On a phone the whole window would be too small to read: show the list */
+  .window img:not(.whole) { width: 285%; max-width: none; margin-left: -56%; }
+}
+.boxes b { font-weight: 400; color: var(--soft); }
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="name" href="#"><img src="icon.png" alt="" width="256" height="256">Mailumi</a>
+  <a href="https://github.com/andrii-marushchak/mailumi/releases">Releases</a>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <h1>Every mailbox.<br>One list.</h1>
+    <p>Mailumi is a mail client for Windows 11. Home, work and shop mail arrive together, and a color tells you which is which.</p>
+    <div class="get">
+      <a class="button" href="https://github.com/andrii-marushchak/mailumi/releases/latest">Download for Windows</a>
+      <small>Free. Works with Gmail and any IMAP mailbox.</small>
+    </div>
+
+    <div class="flow">
+      <ul class="boxes" aria-label="Example mailboxes">
+        <li style="--c: var(--one)"><i></i><span>home<b>@…</b></span></li>
+        <li style="--c: var(--two)"><i></i><span>studio<b>@…</b></span></li>
+        <li style="--c: var(--three)"><i></i><span>shop<b>@…</b></span></li>
+      </ul>
+      <svg class="lines" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true">
+        <path stroke="var(--one)" d="M100 0C100 60 214 40 214 100"/>
+        <path stroke="var(--two)" d="M300 0C300 60 220 40 220 100"/>
+        <path stroke="var(--three)" d="M500 0C500 60 226 40 226 100"/>
+      </svg>
+      <div class="window">
+        <picture>
+          <source srcset="app-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="app-light.png" width="1640" height="900" alt="The Mailumi window: messages from three mailboxes in one list, with an open message about a weekend trip on the right.">
+        </picture>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap two">
+    <div>
+      <h2>Say it now, send it at eight</h2>
+      <p>Write in the evening and let the message leave in the morning. If you spot a typo right after “Send”, you have ten seconds to take it back.</p>
+      <p>Signatures belong to each mailbox, templates save the texts you repeat, and drafts are waiting on your phone too.</p>
+    </div>
+    <div class="window"><img class="whole" src="write.png" width="760" height="740" loading="lazy" alt="Writing a reply, with a menu of times for sending it later."></div>
+  </section>
+
+  <section class="wrap">
+    <h2>Less mail to look at</h2>
+    <dl>
+      <div><dt>Snooze</dt><dd>A message leaves the inbox and returns, unread, on the day you need it.</dd></div>
+      <div><dt>Unsubscribe</dt><dd>One page shows every mailing list from the last three months, the most frequent first, each with an “Unsubscribe” button.</dd></div>
+      <div><dt>Conversations</dt><dd>A message and all its answers take a single line.</dd></div>
+      <div><dt>Quiet hours</dt><dd>No notifications at night, or all weekend.</dd></div>
+      <div><dt>Clear out in bulk</dt><dd>Select many messages, or move everything you have read to Trash. Undo brings it all back.</dd></div>
+      <div><dt>Your own keys</dt><dd>Reply, archive, delete and move on from the keyboard. The shortcuts can be changed and work in any keyboard layout.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap two">
+    <div>
+      <h2>Your mail goes nowhere new</h2>
+      <p>Mailumi has no server of its own and asks for no registration. It runs on your computer and talks to your mail provider directly.</p>
+    </div>
+    <ul class="facts">
+      <li><strong>Passwords are encrypted by Windows</strong><span>Only your Windows user on this computer can read them.</span></li>
+      <li><strong>Saved lists and drafts are encrypted too</strong><span>The same way as passwords.</span></li>
+      <li><strong>What else goes online</strong><span>Sender logos come from Google’s icon service, which gets only the domain, never an address. Updates come from GitHub. Pictures in messages load from where the sender keeps them.</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="start">
+    <h2>Start in three steps</h2>
+    <ol>
+      <li><a href="https://github.com/andrii-marushchak/mailumi/releases/latest">Download the installer</a> and run it.</li>
+      <li>For Gmail, turn on 2-Step Verification and <a href="https://myaccount.google.com/apppasswords">create an app password</a>.</li>
+      <li>In Mailumi, add the account with your address and that password. Repeat for each mailbox.</li>
+    </ol>
+    <p class="note">The installer is not signed yet, so Windows may warn about an unknown publisher. To continue, choose “More info”, then “Run anyway”. Outlook.com and Hotmail are not supported yet.</p>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Mailumi for Windows 11</span><a href="https://github.com/andrii-marushchak/mailumi">GitHub</a></div></footer>
+</body>
+</html>
