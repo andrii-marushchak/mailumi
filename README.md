@@ -14,7 +14,7 @@
 - **Writing.** Formatting, attachments, signatures, templates, sending later and ten seconds to undo.
 - **Less mail to look at.** Snooze, conversations, quiet hours, filters, and a page with all your mailing lists where you can unsubscribe.
 - **Fast hands.** Keyboard shortcuts you can change, actions with many messages at once, and Undo.
-- **Labels and drafts stay in your mailbox,** so you see them in Gmail and on your phone too.
+- **Drafts stay in your mailbox,** so you see them in Gmail and on your phone too.
 
 ## Privacy
 
