@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://andrii-marushchak.github.io/mailumi/"><img src="assets/banner.png" width="100%" alt="Mailumi. Just mail. Nothing extra. A simple, lightweight mail client for Windows 11: all your mailboxes in one list, each with its own color."></a>
+  <a href="https://andrii-marushchak.github.io/mailumi/"><img src="assets/banner.png" width="100%" alt="Mailumi. All your mail. One free app. A multi-account mail client for Windows 11: simple, lightweight, and with nothing extra."></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/andrii-marushchak/mailumi/releases/latest"><img src="assets/download.svg" height="46" alt="Download for Windows"></a>&nbsp;
+  <a href="https://github.com/andrii-marushchak/mailumi/releases/latest"><img src="assets/download.svg" height="46" alt="Download for free"></a>&nbsp;
   <a href="https://andrii-marushchak.github.io/mailumi/"><img src="assets/website.svg" height="46" alt="Website"></a>
 </p>
 
@@ -17,6 +17,8 @@
   <source srcset="assets/app-dark.png" media="(prefers-color-scheme: dark)">
   <img src="assets/app-light.png" alt="The Mailumi window: messages from three mailboxes in one list, with an open message on the right.">
 </picture>
+
+**A free multi-account mail client for Windows 11.** Add as many accounts as you need: they share one inbox, and each keeps its own color, signature and notifications. Every feature is free, with no ads and no registration.
 
 ## Features
 
